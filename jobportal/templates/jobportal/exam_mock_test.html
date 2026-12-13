@@ -1,3 +1,4 @@
+
 {% extends "jobportal/base.html" %}
 
 {% block content %}
@@ -13,7 +14,6 @@
         </p>
     </div>
 
-
     <!-- Timer -->
     <div class="text-center mb-4">
         <h3>
@@ -22,10 +22,8 @@
         </h3>
     </div>
 
-
     <!-- Progress -->
     <div class="progress mb-4" style="height: 25px;">
-
         <div
             id="progressBar"
             class="progress-bar"
@@ -35,9 +33,7 @@
             Question 1 of {{ questions|length }}
 
         </div>
-
     </div>
-
 
     <!-- Test Form -->
     <form method="POST" id="mockTestForm">
@@ -51,9 +47,7 @@
             value="{{ question_ids }}"
         >
 
-
         <!-- QUESTIONS -->
-
         {% for question in questions %}
 
         <div
@@ -64,7 +58,6 @@
             <div class="card-body">
 
                 <!-- Question Number -->
-
                 <h5 class="mb-3">
                     Question {{ forloop.counter }}
                     of {{ questions|length }}
@@ -72,18 +65,20 @@
 
                 <hr>
 
-
-                <!-- QUESTION TEXT -->
-
-                <p class="fs-5 fw-bold">
-
+                <!-- ENGLISH QUESTION -->
+                <p class="fs-5 fw-bold mb-2">
                     {{ question.question }}
-
                 </p>
 
+                <!-- TELUGU QUESTION -->
+                {% if question.question_te %}
+                    <p class="text-muted mb-4" lang="te"
+                       style="font-size: 17px;">
+                        {{ question.question_te }}
+                    </p>
+                {% endif %}
 
                 <!-- OPTION 1 -->
-
                 <div class="form-check mb-3">
 
                     <input
@@ -96,18 +91,22 @@
 
                     <label
                         class="form-check-label"
-                        for="q{{ question.id }}_1"
-                    >
+                        for="q{{ question.id }}_1">
 
-                        {{ question.option1 }}
+                        <span>{{ question.option1 }}</span>
+
+                        {% if question.option1_te %}
+                            <br>
+                            <small class="text-muted" lang="te">
+                                {{ question.option1_te }}
+                            </small>
+                        {% endif %}
 
                     </label>
 
                 </div>
 
-
                 <!-- OPTION 2 -->
-
                 <div class="form-check mb-3">
 
                     <input
@@ -120,18 +119,22 @@
 
                     <label
                         class="form-check-label"
-                        for="q{{ question.id }}_2"
-                    >
+                        for="q{{ question.id }}_2">
 
-                        {{ question.option2 }}
+                        <span>{{ question.option2 }}</span>
+
+                        {% if question.option2_te %}
+                            <br>
+                            <small class="text-muted" lang="te">
+                                {{ question.option2_te }}
+                            </small>
+                        {% endif %}
 
                     </label>
 
                 </div>
 
-
                 <!-- OPTION 3 -->
-
                 <div class="form-check mb-3">
 
                     <input
@@ -144,18 +147,22 @@
 
                     <label
                         class="form-check-label"
-                        for="q{{ question.id }}_3"
-                    >
+                        for="q{{ question.id }}_3">
 
-                        {{ question.option3 }}
+                        <span>{{ question.option3 }}</span>
+
+                        {% if question.option3_te %}
+                            <br>
+                            <small class="text-muted" lang="te">
+                                {{ question.option3_te }}
+                            </small>
+                        {% endif %}
 
                     </label>
 
                 </div>
 
-
                 <!-- OPTION 4 -->
-
                 <div class="form-check mb-3">
 
                     <input
@@ -168,10 +175,16 @@
 
                     <label
                         class="form-check-label"
-                        for="q{{ question.id }}_4"
-                    >
+                        for="q{{ question.id }}_4">
 
-                        {{ question.option4 }}
+                        <span>{{ question.option4 }}</span>
+
+                        {% if question.option4_te %}
+                            <br>
+                            <small class="text-muted" lang="te">
+                                {{ question.option4_te }}
+                            </small>
+                        {% endif %}
 
                     </label>
 
@@ -184,16 +197,12 @@
         {% empty %}
 
         <div class="alert alert-danger">
-
             No questions available for this exam.
-
         </div>
 
         {% endfor %}
 
-
         <!-- Navigation -->
-
         <div class="d-flex justify-content-between mt-4">
 
             <button
@@ -201,32 +210,27 @@
                 id="previousBtn"
                 class="btn btn-secondary"
                 onclick="previousQuestion()"
-                disabled
-            >
+                disabled>
 
                 Previous
 
             </button>
 
-
             <button
                 type="button"
                 id="nextBtn"
                 class="btn btn-primary"
-                onclick="nextQuestion()"
-            >
+                onclick="nextQuestion()">
 
                 Next
 
             </button>
 
-
             <button
                 type="submit"
                 id="submitBtn"
                 class="btn btn-success"
-                style="display: none;"
-            >
+                style="display: none;">
 
                 Submit Test
 
@@ -238,13 +242,9 @@
 
 </div>
 
-
-
 <script>
 
-/* =========================================
-   QUESTIONS
-========================================= */
+/* QUESTIONS */
 
 let currentQuestion = 0;
 
@@ -254,10 +254,7 @@ const questions =
 const totalQuestions =
     questions.length;
 
-
-/* =========================================
-   ELEMENTS
-========================================= */
+/* ELEMENTS */
 
 const timerElement =
     document.getElementById("timer");
@@ -277,10 +274,7 @@ const submitBtn =
 const mockTestForm =
     document.getElementById("mockTestForm");
 
-
-/* =========================================
-   SHOW QUESTION
-========================================= */
+/* SHOW QUESTION */
 
 function showQuestion(index) {
 
@@ -288,57 +282,34 @@ function showQuestion(index) {
         return;
     }
 
-
     questions.forEach(function(question, i) {
 
         if (i === index) {
-
             question.classList.remove("d-none");
-
         } else {
-
             question.classList.add("d-none");
-
         }
 
     });
 
-
-    /* Previous */
-
-    previousBtn.disabled =
-        index === 0;
-
-
-    /* Next / Submit */
+    previousBtn.disabled = index === 0;
 
     if (index === totalQuestions - 1) {
 
         nextBtn.style.display = "none";
-
-        submitBtn.style.display =
-            "inline-block";
+        submitBtn.style.display = "inline-block";
 
     } else {
 
-        nextBtn.style.display =
-            "inline-block";
-
-        submitBtn.style.display =
-            "none";
+        nextBtn.style.display = "inline-block";
+        submitBtn.style.display = "none";
 
     }
-
-
-    /* Progress */
 
     const percentage =
         ((index + 1) / totalQuestions) * 100;
 
-
-    progressBar.style.width =
-        percentage + "%";
-
+    progressBar.style.width = percentage + "%";
 
     progressBar.innerText =
         "Question " +
@@ -348,53 +319,40 @@ function showQuestion(index) {
 
 }
 
-
-/* =========================================
-   NEXT QUESTION
-========================================= */
+/* NEXT QUESTION */
 
 function nextQuestion() {
 
-    if (
-        currentQuestion <
-        totalQuestions - 1
-    ) {
+    if (currentQuestion < totalQuestions - 1) {
 
         currentQuestion++;
-
         showQuestion(currentQuestion);
 
     }
 
 }
 
-
-/* =========================================
-   PREVIOUS QUESTION
-========================================= */
+/* PREVIOUS QUESTION */
 
 function previousQuestion() {
 
     if (currentQuestion > 0) {
 
         currentQuestion--;
-
         showQuestion(currentQuestion);
 
     }
 
 }
 
-
-/* =========================================
-   TIMER
-========================================= */
+/* TIMER */
 
 let timeLeft = Number("{{ duration_minutes|default:20 }}") * 60;
 let timerSubmitted = false;
 let timer = null;
 
 function updateTimer() {
+
     if (timerSubmitted) {
         return;
     }
@@ -407,51 +365,46 @@ function updateTimer() {
         String(seconds).padStart(2, "0");
 
     if (timeLeft <= 0) {
+
         timerSubmitted = true;
         clearInterval(timer);
 
         timerElement.textContent = "00:00";
+
         alert("Time is over! Your test will be submitted.");
 
         mockTestForm.submit();
+
         return;
     }
 
     timeLeft--;
+
 }
 
 updateTimer();
+
 timer = setInterval(updateTimer, 1000);
 
 mockTestForm.addEventListener("submit", function () {
+
     timerSubmitted = true;
     clearInterval(timer);
+
 });
 
-
-
-
-/* =========================================
-   START
-========================================= */
+/* START */
 
 showQuestion(0);
 
+/* WARN BEFORE LEAVING */
 
-/* =========================================
-   WARN BEFORE LEAVING
-========================================= */
+window.addEventListener("beforeunload", function(event) {
 
-window.addEventListener(
-    "beforeunload",
-    function(event) {
+    event.preventDefault();
+    event.returnValue = "";
 
-        event.preventDefault();
-
-        event.returnValue = "";
-
-    }
-);
+});
 
 </script>
 

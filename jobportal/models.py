@@ -1021,6 +1021,37 @@ class QuizQuestion(models.Model):
         max_length=500
     )
 
+        # Telugu Translation
+    question_te = models.CharField(
+        max_length=1000,
+        blank=True,
+        default=""
+    )
+
+    option1_te = models.CharField(
+        max_length=500,
+        blank=True,
+        default=""
+    )
+
+    option2_te = models.CharField(
+        max_length=500,
+        blank=True,
+        default=""
+    )
+
+    option3_te = models.CharField(
+        max_length=500,
+        blank=True,
+        default=""
+    )
+
+    option4_te = models.CharField(
+        max_length=500,
+        blank=True,
+        default=""
+    )
+
     answer = models.CharField(
         max_length=500
     )
