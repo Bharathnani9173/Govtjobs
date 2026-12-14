@@ -66,41 +66,54 @@
 
                             <div class="col-md-5 text-md-end">
 
-                                {% if paper.pdf %}
+                                {% if paper.pdf_parts %}
 
-                                    <a
-                                        href="{{ paper.pdf.url }}"
-                                        target="_blank"
-                                        class="btn btn-primary"
-                                    >
-                                        View PDF
-                                    </a>
+    <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+        {% for part_url in paper.pdf_parts %}
+            <div class="d-flex gap-1 align-items-center">
+                <a href="{{ part_url }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary btn-sm">
+                    View Part {{ forloop.counter }}
+                </a>
 
-                                    <a
-                                        href="{{ paper.pdf.url }}"
-                                        download
-                                        class="btn btn-success"
-                                    >
-                                        Download
-                                    </a>
+                <a href="{{ part_url }}"
+                   download
+                   class="btn btn-success btn-sm">
+                    Download
+                </a>
+            </div>
+        {% endfor %}
+    </div>
 
-                                {% elif paper.pdf_link %}
+{% elif paper.pdf %}
 
-                                    <a
-                                        href="{{ paper.pdf_link }}"
-                                        target="_blank"
-                                        class="btn btn-primary"
-                                    >
-                                        View Paper
-                                    </a>
+    <a href="{{ paper.pdf.url }}"
+       target="_blank"
+       class="btn btn-primary">
+        View PDF
+    </a>
 
-                                {% else %}
+    <a href="{{ paper.pdf.url }}"
+       download
+       class="btn btn-success">
+        Download
+    </a>
 
-                                    <span class="text-muted">
-                                        PDF not available
-                                    </span>
+{% elif paper.pdf_link %}
 
-                                {% endif %}
+    <a href="{{ paper.pdf_link }}"
+       target="_blank"
+       class="btn btn-primary">
+        View Paper
+    </a>
+
+{% else %}
+
+    <span class="text-muted">PDF not available</span>
+
+{% endif %}
 
                             </div>
 

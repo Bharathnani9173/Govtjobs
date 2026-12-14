@@ -310,6 +310,11 @@ class PreviousPaper(models.Model):
         blank=True
     )
 
+    pdf_parts = models.JSONField(
+        default=list,
+        blank=True
+    )
+
     official_link = models.URLField(
         max_length=500,
         blank=True

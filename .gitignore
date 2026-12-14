@@ -17,3 +17,5 @@ tmp_official_pdfs/
 jobportal/question_banks/army_agniveer_gd.json
 jobportal/question_banks/rrb_group_d.backup.json
 jobportal/question_banks/rrb_ntpc_backup.json
+
+db_before_cloudinary_migration.sqlite3
