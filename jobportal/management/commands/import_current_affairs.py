@@ -21,6 +21,7 @@ class Command(BaseCommand):
             records = json.load(file)
 
         CurrentAffair = apps.get_model("jobportal", "CurrentAffair")
+        Job = apps.get_model("jobportal", "Job")
 
         created = 0
         skipped = 0
@@ -31,11 +32,20 @@ class Command(BaseCommand):
                     continue
 
                 pk = record.get("pk")
-                fields = record.get("fields", {})
+                fields = record.get("fields", {}).copy()
 
+                # Skip records that already exist
                 if CurrentAffair.objects.filter(pk=pk).exists():
                     skipped += 1
                     continue
+
+                # Safely restore the optional Job relationship
+                job_id = fields.pop("job", None)
+
+                if job_id and Job.objects.filter(pk=job_id).exists():
+                    fields["job_id"] = job_id
+                else:
+                    fields["job_id"] = None
 
                 CurrentAffair.objects.create(pk=pk, **fields)
                 created += 1
